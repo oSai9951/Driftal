@@ -1,0 +1,16 @@
+*{
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+
+  font-family: "Mona Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+#root{
+   background: linear-gradient(135deg, #ffffff 0%, #f9f9ff 40%, #eaf6ff 70%, #e7f0ff 100%);
+}
+:root{
+  --button-color: rgb(64, 64, 64);
+   --button-color-hover: #7957CF;
+   --button-color-active: #6832af;
+}

@@ -1,0 +1,103 @@
+.container {
+  margin-top: 16px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.filters input,
+.filters select {
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid #DCD7C9;
+  background: #EEEEEE;
+  transition: 0.3s;
+}
+
+.filters input:focus,
+.filters select:focus {
+  outline: none;
+  border-color: #393E46;
+  box-shadow: 0 0 4px rgba(57, 62, 70, 0.4);
+}
+
+.applyBtn {
+  padding: 6px 14px;
+  border: none;
+  border-radius: 6px;
+  background-color: #393E46;
+  color: #EEEEEE;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.applyBtn:hover {
+  background-color: #1D1616;
+}
+
+.tableWrapper {
+  overflow-x: auto;
+  border: 1px solid #DCD7C9;
+  border-radius: 6px;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th, .table td {
+  padding: 10px 12px;
+  text-align: left;
+  font-size: 14px;
+}
+
+.table thead {
+  background-color: #DCD7C9;
+  color: #1D1616;
+}
+
+.table tbody tr {
+  border-top: 1px solid #DCD7C9;
+}
+
+.noLogs {
+  text-align: center;
+  padding: 12px 0;
+  color: #393E46;
+}
+
+.statusTag {
+  padding: 4px 8px;
+  border-radius: 999px;
+  color: #fff;
+  font-weight: 700;
+  font-size: 12px;
+  display: inline-block;
+}
+
+.loadMore {
+  margin-top: 12px;
+  text-align: center;
+}
+
+.loadMore button {
+  padding: 6px 14px;
+  border-radius: 6px;
+  border: none;
+  background-color: #393E46;
+  color: #EEEEEE;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.loadMore button:hover {
+  background-color: #1D1616;
+}

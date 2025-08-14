@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { formatDateISOToLocal } from "../utils/formatDate";
+import styles from "./LogsTable.module.css";
 
 /**
  * Props:
@@ -28,53 +29,69 @@ export default function LogsTable({ rows = [], onLoadMore, onApplyFilters }) {
   }
 
   return (
-    <div style={{ marginTop: 12 }}>
-      <div style={{ marginBottom: 8, display: "flex", gap: 8 }}>
-        <input placeholder="Interface Name" value={local.interfaceName} onChange={e => setLocal(prev=>({...prev, interfaceName: e.target.value}))} />
-        <input placeholder="Integration Key" value={local.integrationKey} onChange={e => setLocal(prev=>({...prev, integrationKey: e.target.value}))} />
-        <select value={local.status} onChange={e => setLocal(prev=>({...prev, status: e.target.value}))}>
+    <div className={styles.container}>
+      <div className={styles.filters}>
+        <input
+          placeholder="Interface Name"
+          value={local.interfaceName}
+          onChange={e => setLocal(prev => ({ ...prev, interfaceName: e.target.value }))}
+        />
+        <input
+          placeholder="Integration Key"
+          value={local.integrationKey}
+          onChange={e => setLocal(prev => ({ ...prev, integrationKey: e.target.value }))}
+        />
+        <select
+          value={local.status}
+          onChange={e => setLocal(prev => ({ ...prev, status: e.target.value }))}
+        >
           <option value="">All Status</option>
           <option value="SUCCESS">SUCCESS</option>
           <option value="WARNING">WARNING</option>
           <option value="ERROR">ERROR</option>
           <option value="CRITICAL">CRITICAL</option>
         </select>
-        <button onClick={apply}>Apply</button>
+        <button className={styles.applyBtn} onClick={apply}>Apply</button>
       </div>
 
-      <div style={{ overflowX: "auto", border: "1px solid #eee", borderRadius: 6 }}>
-        <table style={{ width: "100%", borderCollapse: "collapse" }}>
+      <div className={styles.tableWrapper}>
+        <table className={styles.table}>
           <thead>
-            <tr style={{ textAlign: "left", background: "#fafafa" }}>
-              <th style={{ padding: 8 }}>Time</th>
-              <th style={{ padding: 8 }}>Interface</th>
-              <th style={{ padding: 8 }}>Integration Key</th>
-              <th style={{ padding: 8 }}>Status</th>
-              <th style={{ padding: 8 }}>Message</th>
+            <tr>
+              <th>Time</th>
+              <th>Interface</th>
+              <th>Integration Key</th>
+              <th>Status</th>
+              <th>Message</th>
             </tr>
           </thead>
           <tbody>
             {rows.length === 0 && (
-              <tr><td colSpan={5} style={{ padding: 12 }}>No logs</td></tr>
+              <tr>
+                <td colSpan={5} className={styles.noLogs}>No logs</td>
+              </tr>
             )}
             {rows.map(r => (
-              <tr key={r._id || `${r.interfaceName}-${r.timestamp}`} style={{ borderTop: "1px solid #f0f0f0" }}>
-                <td style={{ padding: 8 }}>{formatDateISOToLocal(r.timestamp)}</td>
-                <td style={{ padding: 8 }}>{r.interfaceName}</td>
-                <td style={{ padding: 8 }}>{r.integrationKey}</td>
-                <td style={{ padding: 8 }}>
-                  <span style={{ padding: "4px 8px", borderRadius: 999, background: tagColor(r.status), color: "#fff", fontWeight: 700, fontSize: 12 }}>
+              <tr key={r._id || `${r.interfaceName}-${r.timestamp}`}>
+                <td>{formatDateISOToLocal(r.timestamp)}</td>
+                <td>{r.interfaceName}</td>
+                <td>{r.integrationKey}</td>
+                <td>
+                  <span
+                    className={styles.statusTag}
+                    style={{ background: tagColor(r.status) }}
+                  >
                     {r.status}
                   </span>
                 </td>
-                <td style={{ padding: 8 }}>{r.message}</td>
+                <td>{r.message}</td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
 
-      <div style={{ marginTop: 12 }}>
+      <div className={styles.loadMore}>
         <button onClick={onLoadMore}>Load more</button>
       </div>
     </div>

@@ -5,9 +5,14 @@ const InterfaceLog = require('./models/InterfaceLog');
 
 const MONGO_URI = process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/Driftal';
 
-async function seed(n = 10000) {
+async function seed(n = 10000, clear = false) {
   await mongoose.connect(MONGO_URI);
   console.log('Connected for seeding');
+
+  if (clear) {
+    await InterfaceLog.deleteMany({});
+    console.log('Old data cleared');
+  }
 
   const statuses = ['SUCCESS', 'WARNING', 'ERROR', 'CRITICAL'];
   const interfaces = [
@@ -25,7 +30,7 @@ async function seed(n = 10000) {
       const ts = new Date(Date.now() - Math.floor(Math.random() * 1000 * 60 * 60 * 24 * 30));
       batch.push({
         interfaceName: interfaces[Math.floor(Math.random() * interfaces.length)],
-        integrationKey: faker.string.uuid().slice(0, 8), // updated method
+        integrationKey: faker.string.uuid().slice(0, 8),
         status: statuses[Math.floor(Math.random() * statuses.length)],
         message: faker.lorem.sentence(),
         timestamp: ts,
@@ -41,7 +46,9 @@ async function seed(n = 10000) {
 }
 
 const count = parseInt(process.argv[2], 10) || 10000;
-seed(count).catch(err => {
+const clear = process.argv.includes('--clear');
+
+seed(count, clear).catch(err => {
   console.error(err);
   process.exit(1);
 });

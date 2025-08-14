@@ -1,0 +1,128 @@
+/* Dashboard.module.css */
+
+/* Root container */
+.container {
+  padding: 24px;
+  background-color: #EEEEEE; /* light neutral background */
+  min-height: 100vh;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #1D1616; /* main text */
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Header section */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.header h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #1D1616;
+  transition: color 0.3s ease;
+}
+
+/* Time range control wrapper */
+.timeRange {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Summary cards container */
+.summaryCards {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+/* Individual card */
+.card {
+  flex: 1 1 200px;
+  padding: 16px;
+  border-radius: 12px;
+  background-color: #DCD7C9; /* warm card background */
+  border: 1px solid #393E46;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Card labels */
+.cardLabel {
+  font-size: 0.9rem;
+  color: #393E46; /* accent dark */
+  margin-bottom: 8px;
+}
+
+/* Card numbers */
+.cardValue {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #1D1616;
+}
+
+/* Chart container */
+.chartSection {
+  margin-top: 32px;
+  background-color: #DCD7C9; /* card-like background for charts */
+  padding: 16px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  overflow-x: auto;
+}
+
+.chartHeader {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 12px;
+  color: #393E46;
+}
+
+/* Recent activity section */
+.recentActivity {
+  margin-top: 32px;
+  padding: 16px;
+  background-color: #DCD7C9;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  color: #1D1616;
+}
+
+/* Chart elements overrides (for better palette match) */
+.recharts-cartesian-axis-tick-value {
+  fill: #1D1616;
+  font-weight: 500;
+}
+
+.recharts-tooltip-label {
+  color: #393E46;
+  font-weight: 600;
+}
+
+.recharts-legend-item text {
+  fill: #1D1616;
+  font-weight: 600;
+}
+
+/* Responsive tweaks */
+@media (max-width: 768px) {
+  .summaryCards {
+    flex-direction: column;
+  }
+
+  .chartSection {
+    width: 100%;
+    overflow-x: scroll;
+  }
+}

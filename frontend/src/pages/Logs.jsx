@@ -2,13 +2,13 @@ import React, { useEffect, useRef, useState } from "react";
 import { api } from "../api";
 import LogsTable from "../components/LogsTable";
 import TimeRangeControl from "../components/TimeRangeControl";
-import AdvancedFiltersModal from "../components/AdvancedFiltersModal";
+import styles from "./Logs.module.css";
 
 /**
  * Logs page:
  * - server-side cursor pagination
  * - range controls
- * - simple advanced filters modal
+ * - advanced filters modal
  */
 export default function Logs() {
   const [range, setRange] = useState({ type: "24h" });
@@ -23,6 +23,7 @@ export default function Logs() {
     if (loadingRef.current) return;
     loadingRef.current = true;
     setLoading(true);
+
     try {
       const now = new Date();
       let start;
@@ -51,14 +52,71 @@ export default function Logs() {
   useEffect(() => { load(true); }, [range, filters]);
 
   return (
-    <div>
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+    <div className={styles.container}>
+      <div className={styles.header}>
         <h1>Live Interface Logs</h1>
-        <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
+        <div className={styles.controls}>
           <TimeRangeControl value={range} onChange={setRange} />
-          <button onClick={() => setShowAdvanced(true)}>Advanced Filters</button>
+          <button
+            className={styles.advancedBtn}
+            onClick={() => setShowAdvanced(true)}
+          >
+            Advanced Filters
+          </button>
         </div>
       </div>
+
+      {showAdvanced && (
+        <div className={styles.modalContainer}>
+          <div className={styles.modalHeader}>Advanced Filters</div>
+          <div className={styles.modalContent}>
+            <label>
+              Interface Name
+              <input
+                value={filters.interfaceName || ""}
+                onChange={(e) =>
+                  setFilters(prev => ({ ...prev, interfaceName: e.target.value }))
+                }
+              />
+            </label>
+            <label>
+              Integration Key
+              <input
+                value={filters.integrationKey || ""}
+                onChange={(e) =>
+                  setFilters(prev => ({ ...prev, integrationKey: e.target.value }))
+                }
+              />
+            </label>
+            <label>
+              Status
+              <select
+                value={filters.status || ""}
+                onChange={(e) =>
+                  setFilters(prev => ({ ...prev, status: e.target.value }))
+                }
+              >
+                <option value="">Any</option>
+                <option value="SUCCESS">SUCCESS</option>
+                <option value="WARNING">WARNING</option>
+                <option value="ERROR">ERROR</option>
+                <option value="CRITICAL">CRITICAL</option>
+              </select>
+            </label>
+            <div className={styles.modalActions}>
+              <button onClick={() => setShowAdvanced(false)}>Cancel</button>
+              <button
+                onClick={() => {
+                  setShowAdvanced(false);
+                  load(true);
+                }}
+              >
+                Apply
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       <LogsTable
         rows={rows}
@@ -66,17 +124,7 @@ export default function Logs() {
         onApplyFilters={(f) => { setFilters(f); setNextCursor(null); }}
       />
 
-      {showAdvanced && (
-        <div style={{ marginTop: 12 }}>
-          <AdvancedFiltersModal
-            initial={filters}
-            onClose={() => setShowAdvanced(false)}
-            onApply={(f) => { setFilters(f); setShowAdvanced(false); }}
-          />
-        </div>
-      )}
-
-      {loading && <div style={{ marginTop: 12 }}>Loading...</div>}
+      {loading && <div className={styles.loading}>Loading...</div>}
     </div>
   );
 }

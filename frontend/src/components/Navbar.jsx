@@ -1,17 +1,26 @@
 import React from "react";
 import { Link, useLocation } from "react-router-dom";
+import styles from "./Navbar.module.css";
 
 export default function Navbar() {
   const loc = useLocation();
-  const navStyle = { display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16 };
-  const linkStyle = (active) => ({ marginRight: 12, textDecoration: "none", color: active ? "#0b5cff" : "#333" });
 
   return (
-    <nav style={navStyle}>
-      <div style={{ fontWeight: 700 }}>Driftal Monitor</div>
-      <div>
-        <Link style={linkStyle(loc.pathname === "/")} to="/">Dashboard</Link>
-        <Link style={linkStyle(loc.pathname === "/logs")} to="/logs">Live Logs</Link>
+    <nav className={styles.navbar}>
+      <div className={styles.brand}>Driftal Monitor</div>
+      <div className={styles.navLinks}>
+        <Link
+          className={`${styles.navLink} ${loc.pathname === "/" ? styles.navLinkActive : ""}`}
+          to="/"
+        >
+          Dashboard
+        </Link>
+        <Link
+          className={`${styles.navLink} ${loc.pathname === "/logs" ? styles.navLinkActive : ""}`}
+          to="/logs"
+        >
+          Live Logs
+        </Link>
       </div>
     </nav>
   );

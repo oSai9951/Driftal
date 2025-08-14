@@ -1,0 +1,82 @@
+/* TimeRangeControl.module.css */
+
+.container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.button {
+  padding: 6px 12px;
+  background-color: #DCD7C9; /* warm accent */
+  border: none;
+  border-radius: 6px;
+  color: #1D1616; /* dark text */
+  cursor: pointer;
+  font-weight: 500;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.button:hover {
+  background-color: #DFD0B8;
+  transform: translateY(-2px);
+}
+
+.buttonActive {
+  background-color: #1D1616;
+  color: #EEEEEE;
+}
+
+/* Custom inputs container */
+.customInputs {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-left: 8px;
+  padding: 8px 12px;
+  background-color: #DCD7C9; /* soft background */
+  border-radius: 8px;
+  border: 1px solid #393E46; /* subtle contrast */
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  opacity: 0;
+  transform: translateY(-10px);
+  animation: fadeIn 0.25s forwards;
+}
+
+/* Individual labels */
+.customInputs label {
+  font-size: 0.85rem;
+  color: #1D1616;
+  display: flex;
+  flex-direction: column;
+  font-weight: 500;
+}
+
+/* Inputs */
+.customInputs input {
+  margin-top: 4px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: 1px solid #393E46;
+  background-color: #EEEEEE;
+  color: #1D1616;
+  font-size: 0.85rem;
+  transition: border-color 0.3s ease, box-shadow 0.2s ease;
+}
+
+/* Focus effect for inputs */
+.customInputs input:focus {
+  outline: none;
+  border-color: #DFD0B8;
+  box-shadow: 0 0 5px rgba(223, 208, 184, 0.5);
+}
+
+/* Fade-in animation */
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+

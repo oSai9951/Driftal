@@ -1,27 +1,27 @@
 import React from "react";
+import styles from "./SummaryCards.module.css";
 
 /**
  * Props:
  *  - metrics: { SUCCESS, WARNING, ERROR, CRITICAL }
  */
 export default function SummaryCards({ metrics }) {
-  const box = (label, value, bg) => (
-    <div style={{ flex: 1, padding: 12, marginRight: 8, borderRadius: 6, background: "#fafafa", border: "1px solid #eee" }}>
-      <div style={{ fontSize: 12, color: "#666" }}>{label}</div>
-      <div style={{ fontSize: 20, fontWeight: 700 }}>{value ?? 0}</div>
-    </div>
-  );
+  const statuses = ["SUCCESS", "WARNING", "ERROR", "CRITICAL"];
 
   if (!metrics) {
-    return <div style={{ display: "flex", gap: 8 }}>Loading metrics...</div>;
+    return <div>Loading metrics...</div>;
   }
 
   return (
-    <div style={{ display: "flex", gap: 8, marginTop: 12 }}>
-      {box("Success", metrics.SUCCESS)}
-      {box("Warning", metrics.WARNING)}
-      {box("Error", metrics.ERROR)}
-      {box("Critical", metrics.CRITICAL)}
+    <div className={styles.container}>
+      {statuses.map((status) => (
+        <div key={status} className={styles.card}>
+          <div className={styles.cardLabel}>
+            {status.charAt(0) + status.slice(1).toLowerCase()}
+          </div>
+          <div className={styles.cardValue}>{metrics[status] ?? 0}</div>
+        </div>
+      ))}
     </div>
   );
 }

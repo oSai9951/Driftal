@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { api } from "../api";
-import SummaryCards from "../components/SummaryCards";
 import TimeRangeControl from "../components/TimeRangeControl";
+import styles from "./Dashboard.module.css";
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend } from "recharts";
 
 export default function Dashboard() {
@@ -26,18 +26,15 @@ export default function Dashboard() {
         const resp = await api.get("/logs/metrics", { params });
         setMetrics(resp.data.totals);
 
-        // transform backend timeseries into chart-friendly format
-// transform backend timeseries into chart-friendly format
-const grouped = {};
-if (resp.data.timeseries) {
-  resp.data.timeseries.forEach(row => {
-    const day = row._id.day;
-    if (!grouped[day]) grouped[day] = { date: day, SUCCESS: 0, WARNING: 0, ERROR: 0, CRITICAL: 0 };
-    grouped[day][row._id.status] = row.count;
-  });
-}
-setTimeseries(Object.values(grouped));
-
+        const grouped = {};
+        if (resp.data.timeseries) {
+          resp.data.timeseries.forEach(row => {
+            const day = row._id.day;
+            if (!grouped[day]) grouped[day] = { date: day, SUCCESS: 0, WARNING: 0, ERROR: 0, CRITICAL: 0 };
+            grouped[day][row._id.status] = row.count;
+          });
+        }
+        setTimeseries(Object.values(grouped));
       } catch (err) {
         console.error(err);
         setError("Failed to load metrics");
@@ -47,18 +44,27 @@ setTimeseries(Object.values(grouped));
   }, [range]);
 
   return (
-    <div>
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+    <div className={styles.container}>
+      <div className={styles.header}>
         <h1>Interface Monitoring</h1>
-        <TimeRangeControl value={range} onChange={setRange} />
+        <div className={styles.timeRange}>
+          <TimeRangeControl value={range} onChange={setRange} />
+        </div>
       </div>
 
       {error && <div style={{ color: "red" }}>{error}</div>}
 
-      <SummaryCards metrics={metrics} />
+      <div className={styles.summaryCards}>
+        {["SUCCESS", "WARNING", "ERROR", "CRITICAL"].map((status) => (
+          <div key={status} className={styles.card}>
+            <div className={styles.cardLabel}>{status.charAt(0) + status.slice(1).toLowerCase()}</div>
+            <div className={styles.cardValue}>{metrics?.[status] ?? 0}</div>
+          </div>
+        ))}
+      </div>
 
-      <div style={{ marginTop: 20 }}>
-        <h2>Execution Trends</h2>
+      <div className={styles.chartSection}>
+        <div className={styles.chartHeader}>Execution Trends</div>
         <LineChart width={700} height={300} data={timeseries}>
           <CartesianGrid strokeDasharray="3 3" />
           <XAxis dataKey="date" />
@@ -72,7 +78,7 @@ setTimeseries(Object.values(grouped));
         </LineChart>
       </div>
 
-      <div style={{ marginTop: 20 }}>
+      <div className={styles.recentActivity}>
         <h2>Recent Activity (preview)</h2>
         <p>Go to Live Logs for full browsing and filtering.</p>
       </div>
